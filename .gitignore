@@ -1,0 +1,4 @@
+cuda/*.o
+cuda/fp8_align_sweep
+cuda/fp8_gemm_speed
+*.spv
