@@ -1,0 +1,9 @@
+=== fp8_gemm_speed (cuBLASLt) ===
+GEMM M=4096 N=512 K=14336 (GB10, cuBLASLt)
+f16 : 0.768 ms  78.3 TFLOPS
+e4m3: 0.402 ms  149.8 TFLOPS
+--> fp8 speedup vs f16: 1.91x
+GEMM M=4096 N=4096 K=4096 (GB10, cuBLASLt)
+f16 : 1.384 ms  99.3 TFLOPS
+e4m3: 0.744 ms  184.7 TFLOPS
+--> fp8 speedup vs f16: 1.86x

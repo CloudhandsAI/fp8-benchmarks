@@ -1,0 +1,29 @@
+# Padding the e4m3 block for the alignment A/B (strategy 2)
+
+The 34-byte -> 36-byte end-pad used in the real-matmul A/B. Apply to the fp8 branch, then
+from-scratch rebuild (the Vulkan shaders are embedded at build time, so `rm -rf build` to force
+regeneration), and re-run the perf command in ../llama-cpp/README.md.
+
+C block (ggml/src/ggml-common.h):
+
+    typedef struct {
+        ggml_half d;          // per-block scale
+        uint8_t   qs[QK_E4M3]; // e4m3 quants
+        uint8_t   pad[2];      // <-- added: 34 -> 36
+    } block_e4m3;
+    static_assert(sizeof(block_e4m3) == sizeof(ggml_half) + QK_E4M3 + 2, "wrong e4m3 block size/padding");
+
+GLSL twin (ggml/src/ggml-vulkan/vulkan-shaders/types.glsl), must match byte-for-byte:
+
+    struct block_e4m3 {
+        float16_t   d;
+        floate4m3_t qs[32];
+        floate4m3_t pad[2];   // <-- added: 34 -> 36
+    };
+
+Notes:
+- End-padding keeps the quants at offset 2 (load unchanged), so it isolates the pure stride/memory
+  cost. To 4-byte-align the quants instead, put the pad between `d` and `qs` (quants -> offset 4);
+  that also needs the shader's quant addressing updated, so it is not a struct-only change.
+- This is pre-padded storage read with a normal load (strategy 2). It costs memory. The real matmul
+  stages into aligned shared regardless (strategy 3), which is why the measured delta is ~-0.4%.

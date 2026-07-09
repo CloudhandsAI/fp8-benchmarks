@@ -1,0 +1,9 @@
+=== fp8_align_sweep (GB10, sm_121, clocks 3003) ===
+M=4096 K=14336, 1835008 blocks, 80 reps
+layout                                 ms     mem+%     vs34B
+34B  packed (2B loads)              0.717        0%     +0.0%  (sum=-1307658)
+36B  (4B loads)                     0.743        6%     +3.7%  (sum=-1307658)
+48B  (uint4)                        0.829       41%    +15.6%  (sum=-1307660)
+64B  (uint4, cacheline)             0.980       88%    +36.8%  (sum=-1307660)
+128B (uint4)                        0.863      276%    +20.4%  (sum=-1307660)
+SoA  (planes, uint4, no pad)        0.785        0%     +9.5%  (sum=-1307660)

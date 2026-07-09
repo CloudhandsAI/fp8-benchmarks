@@ -1,0 +1,17 @@
+=== BENCH START Wed Jul  8 02:49:03 PM UTC 2026 ===
+## 34-byte (pristine, current build)
+34B r1: type_a=f16	51.16 TFLOPS
+34B r1: type_a=e4m3	80.57 TFLOPS
+34B r2: type_a=f16	51.10 TFLOPS
+34B r2: type_a=e4m3	79.88 TFLOPS
+34B r3: type_a=f16	51.21 TFLOPS
+34B r3: type_a=e4m3	79.56 TFLOPS
+## applying end-pad + from-scratch rebuild
+## 36-byte end-pad (from-scratch)
+36B r1: type_a=f16	51.07 TFLOPS
+36B r1: type_a=e4m3	79.78 TFLOPS
+36B r2: type_a=f16	51.16 TFLOPS
+36B r2: type_a=e4m3	79.79 TFLOPS
+36B r3: type_a=f16	51.22 TFLOPS
+36B r3: type_a=e4m3	79.54 TFLOPS
+=== BENCH DONE Wed Jul  8 03:22:43 PM UTC 2026 ===
