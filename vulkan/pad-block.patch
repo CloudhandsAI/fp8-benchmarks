@@ -1,8 +1,9 @@
-# Padding the e4m3 block for the alignment A/B (strategy 2)
+# Padding the e4m3 block for the alignment sweep (strategy 2)
 
-The 34-byte -> 36-byte end-pad used in the real-matmul A/B. Apply to the fp8 branch, then
-from-scratch rebuild (the Vulkan shaders are embedded at build time, so `rm -rf build` to force
-regeneration), and re-run the perf command in ../llama-cpp/README.md.
+The end-pad used in the production-matmul sweep. `N` fp8 pad bytes take the block from 34 to 34+N:
+36B -> N=2, 48B -> N=14, 64B -> N=30, 128B -> N=94. Apply to the fp8 branch, then from-scratch
+rebuild (the Vulkan shaders are embedded at build time, so `rm -rf build` to force regeneration),
+and re-run the perf command in ../llama-cpp/README.md. The 36B example below (N=2):
 
 C block (ggml/src/ggml-common.h):
 

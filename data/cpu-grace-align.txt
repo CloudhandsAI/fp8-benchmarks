@@ -1,0 +1,10 @@
+# GB10 Grace (aarch64), gcc -O3 -march=native, single-thread e4m3 vec_dot
+# weight row = e4m3 blocks (fp16 scale + 32 quants), dotted vs f32 activation, LUT decode.
+
+M=4096 K=14336, 12 reps
+layout                              ms    GFLOP/s     vs34B    mem+%
+34B  packed                      30.83       3.81     +0.0%       0%  (chk=4.244e+03)
+36B  quants 4-aligned            30.86       3.81     +0.1%       6%  (chk=4.244e+03)
+48B  quants 16-aligned           31.28       3.75     +1.5%      41%  (chk=4.244e+03)
+64B  cacheline                   30.46       3.86     -1.2%      88%  (chk=4.244e+03)
+128B                             31.74       3.70     +2.9%     276%  (chk=4.244e+03)

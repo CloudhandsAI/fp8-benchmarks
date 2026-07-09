@@ -1,0 +1,13 @@
+# GB10 (Blackwell sm_121), CUDA 13.0, fp8_real_matmul.cu
+# tiled e4m3 GEMM: packed block from global, dequant into shared, register-blocked matmul from shared.
+# fair per-layout: scale loaded once/row, quants loaded with the widest aligned load the layout allows.
+# NOTE load-bound hand kernel (~11 TFLOPS << fp8 peak) -> load path is visible; a compute-bound
+# production matmul amortizes it (cf. the AMD Vulkan 34-vs-36 = -0.4%).
+
+M=4096 N=512 K=14336, 100 reps
+layout                             ms    TFLOPS     vs34B    mem+%
+34B  packed (2B loads)          6.829       8.8     +0.0%       0%  (sum=3.189e+04)
+36B  quants 4-aligned           5.605      10.7    -17.9%       6%  (sum=3.189e+04)
+48B  quants 16-aligned          5.378      11.2    -21.2%      41%  (sum=3.189e+04)
+64B  cacheline                  5.607      10.7    -17.9%      88%  (sum=3.189e+04)
+128B                            5.556      10.8    -18.6%     276%  (sum=3.189e+04)

@@ -1,0 +1,39 @@
+# R9700 (RADV GFX1201, RDNA4), Vulkan1, ggml e4m3 mul_mm, m=4096 n=512 k=14336, 3 reps/layout
+# f16 control ~51.1 TFLOPS throughout (one 128B r3 f16 dip to 39.19 = single-rep hiccup).
+=== SWEEP START Thu Jul  9 02:10:46 AM UTC 2026 === R9700 (Vulkan1), from-scratch build per layout
+## 34B (end-pad 0, from-scratch) 02:10:46
+34B r1: type_a=f16	51.19 TFLOPS
+34B r1: type_a=e4m3	80.10 TFLOPS
+34B r2: type_a=f16	51.13 TFLOPS
+34B r2: type_a=e4m3	79.75 TFLOPS
+34B r3: type_a=f16	51.12 TFLOPS
+34B r3: type_a=e4m3	79.77 TFLOPS
+## 36B (end-pad 2, from-scratch) 02:28:13
+36B r1: type_a=f16	51.30 TFLOPS
+36B r1: type_a=e4m3	80.35 TFLOPS
+36B r2: type_a=f16	51.09 TFLOPS
+36B r2: type_a=e4m3	79.28 TFLOPS
+36B r3: type_a=f16	51.14 TFLOPS
+36B r3: type_a=e4m3	79.51 TFLOPS
+## 48B (end-pad 14, from-scratch) 02:45:40
+48B r1: type_a=f16	51.09 TFLOPS
+48B r1: type_a=e4m3	76.70 TFLOPS
+48B r2: type_a=f16	51.09 TFLOPS
+48B r2: type_a=e4m3	75.70 TFLOPS
+48B r3: type_a=f16	51.04 TFLOPS
+48B r3: type_a=e4m3	75.72 TFLOPS
+## 64B (end-pad 30, from-scratch) 03:03:11
+64B r1: type_a=f16	51.04 TFLOPS
+64B r1: type_a=e4m3	67.03 TFLOPS
+64B r2: type_a=f16	51.16 TFLOPS
+64B r2: type_a=e4m3	66.75 TFLOPS
+64B r3: type_a=f16	51.18 TFLOPS
+64B r3: type_a=e4m3	66.60 TFLOPS
+## 128B (end-pad 94, from-scratch) 03:20:47
+128B r1: type_a=f16	51.08 TFLOPS
+128B r1: type_a=e4m3	39.67 TFLOPS
+128B r2: type_a=f16	51.08 TFLOPS
+128B r2: type_a=e4m3	40.65 TFLOPS
+128B r3: type_a=f16	39.19 TFLOPS
+128B r3: type_a=e4m3	40.78 TFLOPS
+=== SWEEP DONE Thu Jul  9 03:38:25 AM UTC 2026 ===

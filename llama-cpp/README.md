@@ -28,10 +28,10 @@ have it), then time the e4m3 matmul against f16 on the R9700:
 
 Look for the `type_a=e4m3` and `type_a=f16` rows at `m=4096,n=512,k=14336`.
 
-## Block-padding A/B (bandwidth vs real matmul)
+## Block-padding sweep (production matmul)
 
-To reproduce the alignment comparison in the real matmul: change `block_e4m3` in `ggml-common.h`
-and its GLSL twin in `types.glsl` to add padding, from-scratch rebuild (the Vulkan shaders are
-embedded at build time; `rm -rf build` to force regeneration), and re-run the perf above. Run one
-benchmark process at a time and let it finish; overlapping runs contend for the GPU and skew the
-numbers.
+To reproduce the alignment sweep in the real matmul: change `block_e4m3` in `ggml-common.h` and its
+GLSL twin in `types.glsl` to add padding (`../vulkan/pad-block.patch` gives the pad counts for
+36/48/64/128), from-scratch rebuild (the Vulkan shaders are embedded at build time; `rm -rf build`
+to force regeneration), and re-run the perf above. Run one benchmark process at a time and let it
+finish; overlapping runs contend for the GPU and skew the numbers.

@@ -1,0 +1,9 @@
+# skynet Zen3 (x86_64), gcc -O3 -march=native, single-thread e4m3 vec_dot
+
+M=4096 K=14336, 12 reps
+layout                              ms    GFLOP/s     vs34B    mem+%
+34B  packed                      47.70       2.46     +0.0%       0%  (chk=4.244e+03)
+36B  quants 4-aligned            47.72       2.46     +0.0%       6%  (chk=4.244e+03)
+48B  quants 16-aligned           47.90       2.45     +0.4%      41%  (chk=4.244e+03)
+64B  cacheline                   47.88       2.45     +0.4%      88%  (chk=4.244e+03)
+128B                             48.36       2.43     +1.4%     276%  (chk=4.244e+03)
